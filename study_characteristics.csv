@@ -1,0 +1,79 @@
+﻿ID,Study,Modality,Setting,Task,Model architecture,Sample (patients/images),Validation
+S1,"Arunachalam 2019, PLoS ONE 14:e0210706",H&E WSI,Single centre (Children's Medical Center Dallas; public TCIA),3-class VT/NEC/NT,13 ML (SVM best) + custom CNN (3 conv+3 pool+2 MLP),"50 pts; 40 WSIs; 1,144 tiles","Internal, tile-level 80/20"
+S2,"Huang 2020, BMC Cancer 20:322",MRI (DCE/DWI/T2),Single centre (Sun Yat-sen First Affiliated Hosp),Necrosis vs viable (3 binary tasks),Random forest,12 pts / 102 samples,"Internal, sample-level 5-fold"
+S3,"Gitto 2020, Eur J Radiol 128:109043",MRI (T1WI/T2WI radiomics),"Single centre (Galeazzi, Milan)",ACT vs high-grade CS,RF wrapper + locally-weighted AdaboostM1,58 (42/16),"Internal, patient-level hold-out"
+S4,"He 2020, EBioMedicine 62:103121",X-ray,Five institutions (PENN/CHOP/China1-3),3-class benign/intermediate/malignant,EfficientNet-B0 ensemble (multi-view averaging),"1,356 pts / 2,899 imgs",External (institution-independent)
+S5,"Pereira 2021, Br J Radiol 94:20201391",CT (NECT radiomics),"Single centre (INTO, Rio de Janeiro)",Pulmonary metastasis (MT vs non-MT),RF / Naive Bayes / MLP,81 (48/33),"Internal, patient-level 60/40"
+S6,"Zhang 2021, Front Oncol 11:758921",DCE-MRI,Single centre (Zhengzhou Univ People's Hosp),NAC response (RECIST),KNN / SVM / LR + multivariate LR nomogram,102 (claimed 70/30; actual 81/21),"Internal, patient-level"
+S7,"Chianca 2021, Eur J Radiol 137:109586",MRI (spine),"Single centre (Galeazzi, Milan)",Benign vs malignant; 3-class,19 classifiers (hCAD and PyRadiomics pipelines),146 (100/46; 35 multi-scanner),Internal + same-patient cross-scanner
+S8,"Gitto 2021, EBioMedicine 68:103407",CT,Two centres (Milan Galeazzi → Rome Regina Elena),ACT vs G2–G4 CS,LogitBoost (boosted linear logistic),120 (84 train / 36 external),External (institution-independent)
+S9,"Anisuzzaman 2021, BSPC 69:102931",H&E WSI,Public TCIA (UT Southwestern/Dallas),3-class + 4 binary,VGG19 vs InceptionV3 (6 Keras models),"1,144 tiles","Internal, tile-level 70/10/20"
+S10,"Eweje 2021, EBioMedicine 68:103402",MRI,Five institutions (HUP/CHOP/SXH/RIH → XH),Benign vs malignant,EfficientNet-B0 (T1W+T2W) + clinical LR → voting ensemble,"1,060 lesions (internal 93; external 97)",External (institution-independent)
+S11,"Qu 2021, Med Image Anal 69:101954",MRI (pelvic),Single centre (Shanghai 9th People's Hosp),Pelvic tumour segmentation,Multi-view U-CNN + relation-context contrastive learning (RCRL),90 dev + 15 eval (+150 normal aux),Temporal
+S12,"Liu 2022, Eur Radiol 32:1371",X-ray (DR),"Single centre (Nanfang Hospital, Guangzhou)",3-class benign/intermediate/malignant,InceptionV3 + XGBoost fusion,643 pts / 982 imgs (test 101),"Internal, patient-level 8:1:1"
+S13,"Teo 2022, PLoS ONE 17:e0259564",MRI (multiparametric),Single centre (Children's Medical Center Dallas),Necrosis estimation (tissue-level),Histology-MRI registration + fuzzy C-means + weighted majority voting,15 enrolled → 10 analysed (DCE 7),No independent validation (in-sample)
+S14,"von Schacky 2022, Eur Radiol 32:6247",X-ray,Two centres (TUM Munich → Freiburg),Benign vs malignant,RFC / Gaussian NB / ANN (200-100-100),880 (614/133/133) + external 96,External (institution-independent)
+S15,"Gitto 2022, EBioMedicine 75:103757",MRI (T1WI),Two centres (Milan Galeazzi → Leiden UMC),ACT vs CS2,Extra Trees Classifier (+LASSO/RFE),158 (93 train / 65 external),External (institution-independent)
+S16,"Zhong 2022, Eur Radiol 32:6196–6206",MRI (T2-FS),"Single centre (Tongren Hospital, Shanghai Jiao Tong University)",Osteosarcoma NAC response (pGR: necrosis ≥90%),nnU-Net auto-segmentation → PyRadiomics → PCC/RFE selection → LR/SVM + clinical-radiomics nomogram,144 (101 train / 43 test); pGR 36 (25.0%),"Internal, patient-level 101/43 (≈7:3)"
+S17,"Georgeanu 2022, Medicina 58:636",MRI,Single centre (Bucharest),Benign vs malignant,"2× ResNet50 (T1, T2) + clinical FFNN","23 pts; 1,458 T1 + 648 T2 imgs",Invalid (image-level leakage)
+S18,"Park 2022, PLoS ONE 17:e0264140",X-ray (proximal femur),Single centre (Samsung Medical Center),3-class benign/malignant/no tumour,ResNet50 / Inception v3 / EfficientNet-b1-b3,269 radiographs → 538 femoral images,"Internal, 5-fold (fold unit unclear)"
+S19,"Pan 2022, BSPC 77:103824",H&E WSI,Public TCIA (UT Southwestern),3-class,NRCA denoiser + dual-scale ViT + FCFL fusion + residual head,"1,144 → 18,304 sub-images",Invalid (parent-tile leakage)
+S20,"Gou 2022, Healthcare 10:2189",H&E WSI,"""Monash University"" (unspecified)",Binary,CVAEGAN + active learning (BALD+diversity) + CNN,"6,826 valid images",Invalid (augmentation before split)
+S21,"Bansal 2022, Multimed Tools Appl 81:8807",H&E WSI,Public TCIA (UT Southwestern),3-class,RBF-SVM + HC + EfficientNet-B0/Xception features + BAOA-S/V,"1,144",Invalid (feature selection on test set)
+S22,"Xu 2022, Comput Med Imaging Graph 102:102141",X-ray (time-series),Single centre (Peking Univ People's Hosp),Necrosis rate <80% vs ≥80%,Pix2Pix + Conv-LSTM-GAN + 3D-CNN,119 pts (33 with series); 89/30,"Internal, patient-level (with caveats)"
+S23,"Wu 2022, IEEE JBHI 26(9):4656",MRI (pelvic),"Single centre (Xiangya II, CSU)",Pre-screen / denoise / segmentation,ETUNet (U-Net+Transformer+CRF); SBF; fast NLM,"198 pts; >70,000 imgs","Internal, patient-level 168/30"
+S24,"Ling 2022, IEEE JBHI 26(11):5563",MRI,"Single centre (Xiangya II, CSU)",Segmentation,DUconViT (Swin-Transformer U + U-Net serial fusion),"204 pts; >80,000 imgs (164/40)","Internal, patient-level"
+S25,"Wu 2022, Int J Intell Syst 37:8436",MRI,"Single centre (Xiangya II, CSU)",Segmentation,DecoupleSegNet (DRN-D-22; body/edge decoupling),204 (153/51),"Internal, patient-level"
+S26,"Liu 2022, Comput Intell Neurosci 2022:9990092",MRI,"""Monash University"" (unspecified)",Segmentation,OSTransnet (U-Net + channel cross-attention Transformer + BAB),">4,000 imgs; patient count NR",Split not reported
+S27,"Wu 2022, Comput Intell Neurosci 2022:7285600",MRI,"Single centre (Xiangya II, CSU)",Segmentation,RFNOMS multiscale residual fusion (BFE + shape-flow + gated attention),"204 claimed / table N=1,144",Split unverifiable
+S28,"Wu 2022, Comput Intell Neurosci 2022:3881833",MRI,"Single centre (Xiangya II, CSU)",Segmentation,BA-GCA Net (DRN-D-22 + GCA + STLB + STB),204 (164/40),"Internal, patient-level"
+S29,"Ouyang 2022, Comput Intell Neurosci 2022:7973404",MRI,"Single centre (Xiangya II, CSU)",Segmentation,UATransNet (U-Net + MGAM + TSAC + GCAC + dense residual),286 (216/70),"Internal, patient-level"
+S30,"Aziz 2023, Diagnostics 13:2106",H&E WSI,Public TCIA (UT Southwestern),3-class + binary,DenseNet-121 features + DT-RFE + MLP,"1,144 (test 228)","Internal, tile-level"
+S31,"Deepak 2023, BSPC 86:105281",H&E WSI,Public TCIA (UT Southwestern),3-class,"KSVM + IANN_BSO + OKELM ensemble (+SIKC, MRMR)","1,144 → 8,000 (augmented)",Invalid (augmentation before split)
+S32,"Chen 2023, J Bone Oncol 43:100508",CT,"Two centres (Fujian Med Univ 2nd → claimed Xiangya, no results)",Benign vs malignant,VGG16-ViT fusion,568 pts / 786 imgs,"Internal, patient-level 9:1"
+S33,"Breden 2023, J Clin Med 12:5960",X-ray (paediatric knee),Single centre (TUM Munich),Pathological vs healthy (detection),Pretrained Vision Transformer,176 tumour pts (366 imgs) + 220 controls,"Internal, patient-level 60/20/20"
+S34,"Gawade 2023, Healthc Anal 3:100153",H&E WSI,Public TCIA (UT Southwestern),3-class,VGG16 / VGG19 / DenseNet201 / ResNet101,"1,144","Internal, tile-level 80/20"
+S35,"Walid 2023, Diagnostics 13:3155",H&E WSI,Public TCIA (UT Southwestern),3-class,6 pretrained CNNs (frozen/fine-tuned) + custom CNN + voting ensemble,"1,144","Internal, tile-level"
+S36,"Wang 2023, J Bone Oncol 40:100483",MRI (spine),Single centre (Guilin Medical Univ),"Spinal metastasis, 3 grades",Multilayer CNN + geodesic manifold (GGP) + Softmax,941 pts,Split not reported (8:2)
+S37,"Wu 2023, J Bone Oncol 42:100502",CT,Single centre (Fujian Med Univ 2nd),Segmentation,Improved FCNN-4s (multilevel fusion + BN) + fully-connected CRF,150 training scans; test NR,Split not reported
+S38,"Afnouch 2023, Expert Syst Appl 228:120376",CT (bone metastases),"Single centre (Sfax, Tunisia; public BM-Seg)",BM + bone segmentation,Hybrid-AttUnet++ (dual decoder) + 5-model ensemble,"23 pts / 1,517 slices","Internal, 5-fold (fold unit unclear)"
+S39,"Karthicsonia 2024, BSPC 105782",H&E WSI,Public TCIA (UT Southwestern),3-class,"""Multilayer grid XGBoost"" + contour threshold segmentation + SLE features","1,144",Invalid
+S40,"Zhang 2024, Front Oncol 14:1345576",MRI (DWI),Single centre,NAC response (pGR ≥90%),Radiomics + logistic nomogram,209 (146/63),"Internal, patient-level 7:3"
+S41,"Gitto 2024, eBioMedicine 101:105018",X-ray,Single centre (Galeazzi),ACT vs high-grade CS,2D radiomics + SVM,150 (95/25/30),External (temporal + institutional)
+S42,"Wang 2024, J Bone Oncol 47:100622",CT,Single centre,Label uncertain (benign/malignant vs pGR),Radiomics + PCA-IPSO,225 (test 40),Internal 80/20
+S43,"Song 2024, Cancer Imaging 24:135",X-ray + CT + MRI + clinical,Single centre (Southern Medical Univ.),Benign/intermediate/malignant 3-class,Multimodal Transformer (PBTC-TransNet),"1,305 (1,043/262)",External
+S44,"Chen 2024, J Bone Oncol 48:100626",MRI (Fig 3 says CT),Single centre,Femoral benign/malignant,Modified AlexNet,500 (300/200),Internal (300/200 vs 10-fold; inconsistent)
+S45,"Guo 2024, J Bone Oncol 48:100629",X-ray,Single centre,Spinal benign/malignant,AlexNet / ResNet (transfer),NR (train:val 2:1),"Internal, no test set"
+S46,"Deng 2024, J Bone Oncol 49:100648",X-ray,Single centre,Normal vs tumour; benign vs malignant,ResNet34,NR,"Internal, repeated CV"
+S47,"He 2024, J Bone Oncol 46:100606",CT,Single centre,Spinal OS vs GCT,DenseNet + self-attention,249,Internal 7:3
+S48,"Shao 2024, Insights Imaging 15:35",X-ray,Multicentre (3 centres),Lytic OS vs GCT,EfficientNet-B6,333 (217/62/54),External + 16 readers
+S49,"Sampath 2024, Sci Rep 14:2144",CT,Single centre,"Normal vs ""cancer""",10 pretrained CNNs,NR,Internal 80/10/10 (epoch on test)
+S50,"Alsubai 2024, IEEE Access 12:34089",H&E WSI,"TCIA (1,144 tiles)",3-class histopathology,CapsNet + GTOA + SA-BiLSTM,"50 / 1,144 tiles",Internal 80:20 or 70:30
+S51,"Xie 2024, Eur J Radiol 176:111496",X-ray,Single centre (Southern Medical Univ.),5-class histology,EfficientNet-B3 + clinical,878 (638/77/80/83),External + 4 readers
+S52,"Ye 2024, J Bone Oncol 44:100520",MRI (T1/T2),Single centre,Femoral benign/malignant,GHA-DenseNet,NR,"Internal (""75+25+12""; inconsistent)"
+S53,"Nie 2024, Eur J Radiol 111719",CT,Single centre + external,Chondrosarcoma grade + RFS,Radiomics + ResNet152,211 (127/84),External
+S54,"Aarthy 2024, Alexandria Eng J 109:394",H&E WSI,"TCIA (1,144-tile cohort)",Osteosarcoma histopathology,GCNN + MSER,748 / 366,"Internal, single split"
+S55,"Zhong 2024, Complex Intell Syst 10:6031",MRI,Single centre,Osteosarcoma segmentation,HRNet + IMDN_AS + DAF,NR,Internal 70/20/10
+S56,"Wu 2024, Comput Biol Med 174:108308",MRI (T1/T2/SUB),Single centre,Multimodal segmentation,DECIDE,"40 / 3,255 slices","Internal, patient-level 5-fold"
+S57,"Zhao 2024, J Bone Oncol 48:100637",CT,Single centre,Bone metastasis segmentation + lung source (secondary),3D Mask R-CNN + ConvNeXt-V2,NR,Internal 70:15:15
+S58,"Zhou 2024, Comput Methods Programs Biomed 244:107974",MRI (CE-T1WI + T2WI),Single centre,Segmentation + prognosis,MPFNet,95 / 41,"Internal, repeated random"
+S59,"Wu 2024, J Bone Oncol 45:100593",CT,Single centre,Pelvic segmentation,FCNN-4s + CRF,NR,Undeterminable (test not described)
+S60,"Chen 2024, J Bone Oncol 49:100649",MRI (Gd-T1),Single centre,Spinal segmentation (patches),Sparse AE + CNN,NR,"Internal, patch random"
+S61,"Lemore 2025, Radiology 315(1):e232834",CT + MRI report features,Multicentre (75 internal + 740 external),Benign/malignant focal bone lesion,Structured features + XGBoost,815,Mixed internal/external
+S62,"Borji 2025, Front Med 12:1555907",H&E WSI,"TCIA (1,144 tiles)","""4-class"" (NVR fictitious)",CNN + ViT,"1,144 tiles",Internal 60/15/25
+S63,"Wang 2025, npj Precis Oncol 9:72",X-ray,Multicentre + external,PBT vs bone infection,EfficientNet-B3/B4 + ViT + Swin ensemble + clinical,"1,992 (1,569/423)",External + 6 readers
+S64,"Rao 2025, Sci Rep 15:39104",H&E WSI,"TCIA (1,144 tiles)",2/3-class histopathology,5 pretrained CNNs + EBO,"1,144 tiles",Internal 70/20/10
+S65,"Ajay 2026, Comput Med Imaging Graph 127:102668",X-ray,BTXRD,Benign/malignant/normal 3-class,CeiT + ABMLFE + DenseNet169,"3,746 (test 377)","Internal, single split"
+S66,"Bian 2026, Eur J Radiol 194:112463",MRI (T1/T2/T2fs),Single centre + external,Spinal OBM vs MM (secondary),Transformer fusion,663 (421/242),External
+S67,"Wang 2025, J Bone Oncol 50:100654",CT,Single centre,Bone tumour segmentation + 3D/MR,DCU-Net,Internal·40/10,Internal 40/10
+S68,"Gitto 2025, Eur Radiol Exp 9:91",MRI (T1WI),Single centre (Galeazzi) + external,ACT/CS2 segmentation,SEAGNET,164 (99/65),External (sampling not comparable)
+S69,"Shao 2026, Eur J Radiol 201:112922",MRI (CE-T1W FS),Single centre (Southern Medical Univ.) + external,1-year lung metastasis prediction,Radiomics + ITH + clinical,320 (254/66),External
+S70,"Inkeaw 2026, Eur Radiol Exp 10:69",MRI (T2WI/STIR),Single centre + external,NAC resistance prediction,"Peritumoral radiomics + clinical, SVM",115 + 49,External (one selected model)
+S71,"Wang 2026, Comput Methods Programs Biomed 273:109098",H&E WSI,Single centre,Ki67 prediction,Weakly supervised + Hover-Net + XGBoost/SVM,49 / 24,Internal 3-fold
+S72,"Hua 2026, BMC Med Imaging 26:159",X-ray + histology,Single centre,Cartilaginous tumour diagnosis + grade,Contrastive multimodal,NR,Internal 5-fold (inconsistent)
+S73,"Song 2026, Biomed Signal Process Control 118:109558",MRI/CT + H&E + CTC,Single centre,Paediatric distal femur OS diagnosis,Multimodal fusion,8:1:1 (test ≈3),Internal 8:1:1
+S74,"Bokhari 2026, Biomed Signal Process Control 113:108888",X-ray,BTXRD,9-class,CNNT / ResNet50-CBAM,"3,746","Internal, single split (SMOTE suspected leakage)"
+S75,"Beesetti 2026, Biomed Signal Process Control 117:109507",CT,Single centre,Pelvic bone tumour detection,WLD + PyramidNet + ANFIS,NR,"Internal, single split"
+S76,"Kakarla 2026, Biomed Signal Process Control 120:110011",X-ray,BTXRD,Benign vs malignant,MFACNN + PSOA,"3,746 (test 137)",Internal 80/20 + 5-fold
+S77,"Hu 2026, Inf Fusion 136:104560",CT + point cloud,"4 datasets (2 private, TCIA, public)",Bone metastasis segmentation (secondary),SAM + PerceiverIO + OT (BoneFusion),832 (482+210+85+55),External (TCIA) + internal hold-out
+S78,"von Krüchten 2026, Eur Radiol 36:2458",MRI,2 centres (Stanford + Children's Wisconsin),Paediatric OS 3D segmentation + response,3D U-Net + logistic regression,101 / 202 scans,External (segmentation) + mixed (response)
