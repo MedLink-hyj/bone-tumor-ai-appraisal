@@ -8,8 +8,7 @@ The methodological appraisal framework comprises six domains, each scored on a 0
 
 ## Repository Structure
 
-- `data/`: Study-level data extraction, original appraisal scores, and study classifications across sensitivity analysis scenarios.
-- `code/`: Python scripts and package dependencies required to reproduce the sensitivity analyses.
+- `data/`: Study-level reference list and methodological appraisal.
 - `results/`: Generated statistical summaries and sensitivity analysis outputs.
 
 ## Sensitivity Analysis
@@ -27,12 +26,10 @@ The analyses include:
 
 ## Reproducibility
 
-Python version and package dependencies are specified in `code/requirements.txt`.
-
-To reproduce the analyses, install the required dependencies and execute the analysis script:
+All analyses can be reproduced by executing the provided Python script:
 
 ```bash
-python code/sensitivity_analysis.py
+python sensitivity_analysis.py
 ```
 
 The generated CSV files are saved in the designated output directory.
