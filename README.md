@@ -1,65 +1,45 @@
-# Methodological appraisal of AI studies in bone tumour imaging
+# Supplementary Materials and Reproducibility Resources
 
-Appraisal dataset, operational scoring rubric and sensitivity-analysis code for a
-systematic review of artificial intelligence in bone tumour imaging
-(**N = 78 studies**, published 2019–2026).
+## Overview
 
-> **Status:** the accompanying manuscript is under review (2026). The archived
-> version of this repository will receive a DOI upon acceptance.
+This repository provides the supplementary data, Python implementation, and analytical outputs supporting the methodological appraisal and sensitivity analyses in the review *Deep Learning for Bone Tumor Analysis in Medical Imaging: A Comprehensive Survey*.
 
-This repository supports verification and reuse of the methodological quality
-appraisal reported in the manuscript. It contains the per-study domain scores,
-the full scoring rubric, the analysis script, and every table the script generates.
+The methodological appraisal framework comprises six domains, each scored on a 0–2 scale, yielding a maximum total score of 12. Sensitivity analyses were conducted to examine the robustness of study classifications and the stability of the main conclusions under alternative scoring and classification strategies.
 
-## Repository structure
+## Repository Structure
 
+- `data/`: Study-level data extraction, original appraisal scores, and study classifications across sensitivity analysis scenarios.
+- `code/`: Python scripts and package dependencies required to reproduce the sensitivity analyses.
+- `results/`: Generated statistical summaries and sensitivity analysis outputs.
 
-## Files
+## Sensitivity Analysis
 
-| File | Rows | Description |
-|---|---|---|
-| `Table/appraisal_rubric.csv` | 23 | 18 scoring anchors (6 domains × 3 levels), 4 category thresholds and the framework notes |
-| `Table/scores.csv` | 78 | Per-study domain scores (DR, SS, VS, RP, CR, AD) and the derived total |
-| `Table/included_studies.csv` | 78 | Study ID, publication year, venue and title of each included study |
-| `Table/sensitivity_analysis.csv` | 15 | **Table S2**: category distribution under the primary model, four alternative cut-offs, three weighting schemes, one non-compensatory rule and six leave-one-domain-out models, with agreement statistics |
-| `Table/sensitivity_agreement_statistics.csv` | 15 | Exact agreement, unweighted / linear / quadratic weighted kappa and Spearman rho versus the primary model |
-| `Table/sensitivity_bootstrap_CI.csv` | 15 | Percentile bootstrap confidence intervals (10,000 resamples) for each category proportion |
-| `Table/sensitivity_conclusion_checks.csv` | 15 | Whether each headline conclusion survives each scenario |
-| `Table/domain_descriptive_statistics.csv` | 6 | Mean, SD, variance, share of item-level variance and proportion scoring 2 for each domain |
-| `Table/study_classifications.csv` | 78 | Per-study category labels under the primary model and all 15 scenarios |
+The analyses include:
 
-## Data dictionary: `Table/scores.csv`
+1. Alternative classification cut-offs.
+2. Alternative domain-weighting schemes.
+3. Non-compensatory appraisal.
+4. Leave-one-domain-out analyses.
+5. Agreement statistics and rank correlations.
+6. Percentile bootstrap confidence intervals.
+7. Assessment of conclusion stability.
+8. Domain-level descriptive statistics.
 
-| Column | Meaning |
-|---|---|
-| `id` | Study identifier (S1–S78); matches `Table/included_studies.csv` |
-| `DR` | Data representativeness, 0–2 |
-| `SS` | Sample size, 0–2 |
-| `VS` | Validation strategy, 0–2 |
-| `RP` | Reproducibility, 0–2 |
-| `CR` | Clinical relevance, 0–2 |
-| `AD` | Analytical depth, 0–2 |
-| `total` | Sum of the six domains, 0–12 |
+## Reproducibility
 
-A score of 0 is annotated in the manuscript as **M** (criterion explicitly not met)
-or **U** (not reported / unverifiable). The numeric value used in every analysis is
-0 in both cases; the M/U distinction is recorded in the manuscript tables only.
+Python version and package dependencies are specified in `code/requirements.txt`.
 
-## Appraisal framework
-
-Six domains, each scored 0–2 (maximum 12 points, equal weighting):
-data representativeness (**DR**), sample size (**SS**), validation strategy (**VS**),
-reproducibility (**RP**), clinical relevance (**CR**), analytical depth (**AD**).
-
-| Category | Total score |
-|---|---|
-| Low | 0–4 |
-| Moderate | 5–8 |
-| High | 9–12 |
-
-Primary distribution (N = 78): **Low 34 (43.6%), Moderate 30 (38.5%), High 14 (17.9%)**.
-
-## Reproducing the analysis
+To reproduce the analyses, install the required dependencies and execute the analysis script:
 
 ```bash
-python sensitivity_appraisal.py
+pip install -r code/requirements.txt
+python code/sensitivity_analysis.py
+```
+
+The generated CSV files are saved in the designated output directory.
+
+## Data and Code Availability
+
+The repository provides the study-level data used in the methodological appraisal, the analysis scripts, and the corresponding outputs to facilitate verification and reproducibility.
+
+Please refer to the accompanying manuscript and supplementary materials for detailed descriptions of the appraisal framework, scoring criteria, and analytical procedures.
