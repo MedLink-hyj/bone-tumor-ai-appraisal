@@ -32,7 +32,6 @@ Python version and package dependencies are specified in `code/requirements.txt`
 To reproduce the analyses, install the required dependencies and execute the analysis script:
 
 ```bash
-pip install -r code/requirements.txt
 python code/sensitivity_analysis.py
 ```
 
