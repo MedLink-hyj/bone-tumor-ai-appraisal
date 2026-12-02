@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository provides the supplementary data, Python implementation, and analytical outputs supporting the methodological appraisal and sensitivity analyses in the review *Deep Learning for Bone Tumor Analysis in Medical Imaging: A Comprehensive Survey*.
+This repository provides the supplementary data, Python implementation, and analytical outputs supporting the methodological appraisal and sensitivity analyses in the review *Rethinking AI for bone tumor classification and segmentation: A review of performance, generalizability, and clinical translation*.
 
 The methodological appraisal framework comprises six domains, each scored on a 0–2 scale, yielding a maximum total score of 12. Sensitivity analyses were conducted to examine the robustness of study classifications and the stability of the main conclusions under alternative scoring and classification strategies.
 
